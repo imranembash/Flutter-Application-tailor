@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 
-class KTextStyle{
+class KTextStyle {
   static const TextStyle titleTealText = TextStyle(
     color: Colors.teal,
     fontSize: 18.0,
-    fontWeight: FontWeight.bold
+    fontWeight: FontWeight.bold,
   );
 
-  static const TextStyle descriptionText = TextStyle(
-    fontSize: 16.0,
-  );
+  static const TextStyle descriptionText = TextStyle(fontSize: 16.0);
 
   static const TextStyle largeTitleText = TextStyle(
     fontSize: 28.0,

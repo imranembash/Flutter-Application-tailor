@@ -15,12 +15,15 @@ class WelcomePage extends StatelessWidget {
           children: [
             Lottie.asset('assets/lotties/Loading.json'),
             FittedBox(
-              child: Text('Salhaus Stitches', style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 100.0,
-                letterSpacing: 50.0,
-                height: 12.0,
-              ),),
+              child: Text(
+                'Salhaus Stitches',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 100.0,
+                  letterSpacing: 50.0,
+                  height: 12.0,
+                ),
+              ),
             ),
             FilledButton(
               onPressed: () {

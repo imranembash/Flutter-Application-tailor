@@ -46,9 +46,9 @@ class _MeasurementsPageState extends State<MeasurementsPage> {
         setState(() => _isLoading = false);
       }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error loading measurements')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error loading measurements')));
       setState(() => _isLoading = false);
     }
   }
@@ -74,9 +74,9 @@ class _MeasurementsPageState extends State<MeasurementsPage> {
         }
       } catch (e) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error saving measurements')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('Error saving measurements')));
         }
       }
     }
@@ -99,7 +99,9 @@ class _MeasurementsPageState extends State<MeasurementsPage> {
       valueListenable: isDarkModeNotifier,
       builder: (context, isDarkMode, child) {
         final textColor = isDarkMode ? Colors.white : Colors.black;
-        final surfaceColor = isDarkMode ? KColors.darkSurface : Colors.grey[100];
+        final surfaceColor = isDarkMode
+            ? KColors.darkSurface
+            : Colors.grey[100];
 
         if (_isLoading) {
           return Center(child: CircularProgressIndicator());
@@ -203,9 +205,7 @@ class _MeasurementsPageState extends State<MeasurementsPage> {
     return TextFormField(
       controller: controller,
       keyboardType: TextInputType.number,
-      style: TextStyle(
-        color: isDarkMode ? Colors.white : Colors.black,
-      ),
+      style: TextStyle(color: isDarkMode ? Colors.white : Colors.black),
       decoration: InputDecoration(
         labelText: label,
         labelStyle: TextStyle(
@@ -242,4 +242,3 @@ class _MeasurementsPageState extends State<MeasurementsPage> {
     );
   }
 }
-

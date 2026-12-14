@@ -57,13 +57,12 @@ class _ChatPageState extends State<ChatPage> {
       valueListenable: isDarkModeNotifier,
       builder: (context, isDarkMode, child) {
         final textColor = isDarkMode ? Colors.white : Colors.black;
-        final surfaceColor = isDarkMode ? KColors.darkSurface : Colors.grey[100];
+        final surfaceColor = isDarkMode
+            ? KColors.darkSurface
+            : Colors.grey[100];
 
         return Scaffold(
-          appBar: AppBar(
-            title: Text('Chat with Tailor'),
-            centerTitle: true,
-          ),
+          appBar: AppBar(title: Text('Chat with Tailor'), centerTitle: true),
           body: Column(
             children: [
               Expanded(
@@ -79,11 +78,13 @@ class _ChatPageState extends State<ChatPage> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.chat_bubble_outline,
-                                size: 48,
-                                color: isDarkMode
-                                    ? Colors.grey[700]
-                                    : Colors.grey[300]),
+                            Icon(
+                              Icons.chat_bubble_outline,
+                              size: 48,
+                              color: isDarkMode
+                                  ? Colors.grey[700]
+                                  : Colors.grey[300],
+                            ),
                             SizedBox(height: 16),
                             Text(
                               'No messages yet',
@@ -134,8 +135,7 @@ class _ChatPageState extends State<ChatPage> {
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: Container(
-                                constraints:
-                                    BoxConstraints(maxWidth: 280),
+                                constraints: BoxConstraints(maxWidth: 280),
                                 decoration: BoxDecoration(
                                   color: surfaceColor,
                                   borderRadius: BorderRadius.circular(12),
@@ -147,8 +147,7 @@ class _ChatPageState extends State<ChatPage> {
                                 ),
                                 padding: EdgeInsets.all(12),
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       data['message'] ?? 'No message',
@@ -210,11 +209,15 @@ class _ChatPageState extends State<ChatPage> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide:
-                                BorderSide(color: Colors.teal, width: 2),
+                            borderSide: BorderSide(
+                              color: Colors.teal,
+                              width: 2,
+                            ),
                           ),
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
                         ),
                         onSubmitted: (_) => _sendMessage(),
                       ),

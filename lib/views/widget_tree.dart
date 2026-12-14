@@ -9,12 +9,7 @@ import 'package:flutter_application_2/views/pages/measurements_page.dart';
 import 'package:flutter_application_2/views/pages/style_selection_page.dart';
 import 'package:flutter_application_2/views/widgets/navbar_widgets.dart';
 
-
-List<Widget> pages = [
-  HomePage(),
-  MeasurementsPage(),
-  StyleSelectionPage(),
-];
+List<Widget> pages = [HomePage(), MeasurementsPage(), StyleSelectionPage()];
 
 class WidgetTree extends StatefulWidget {
   const WidgetTree({super.key});
@@ -59,7 +54,7 @@ class _WidgetTreeState extends State<WidgetTree> {
           //         builder: (context) {
           //           return OtherPracticePage(
           //             title: 'OtherPracticePage',
-                      
+
           //           );
           //         },
           //       ),
@@ -73,10 +68,7 @@ class _WidgetTreeState extends State<WidgetTree> {
                 context,
                 MaterialPageRoute(
                   builder: (context) {
-                    return SettingsPage(
-                      title: 'Settings',
-                      
-                    );
+                    return SettingsPage(title: 'Settings');
                   },
                 ),
               );
@@ -96,7 +88,7 @@ class _WidgetTreeState extends State<WidgetTree> {
           return pages.elementAt(selectedPage);
         },
       ),
-      
+
       bottomNavigationBar: NavBarWidget(),
     );
   }

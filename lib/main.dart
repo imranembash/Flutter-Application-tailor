@@ -9,9 +9,7 @@ import 'package:flutter_application_2/views/widget_tree.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -36,8 +34,12 @@ class _MyAppState extends State<MyApp> {
         ),
         navigationBarTheme: NavigationBarThemeData(
           backgroundColor: Color(0xFF1a1a1a),
-          iconTheme: MaterialStateProperty.all(IconThemeData(color: Colors.white)),
-          labelTextStyle: MaterialStateProperty.all(TextStyle(color: Colors.white)),
+          iconTheme: MaterialStateProperty.all(
+            IconThemeData(color: Colors.white),
+          ),
+          labelTextStyle: MaterialStateProperty.all(
+            TextStyle(color: Colors.white),
+          ),
         ),
         colorScheme: ColorScheme.dark(
           primary: Colors.teal,
@@ -56,8 +58,12 @@ class _MyAppState extends State<MyApp> {
         ),
         navigationBarTheme: NavigationBarThemeData(
           backgroundColor: Colors.white,
-          iconTheme: MaterialStateProperty.all(IconThemeData(color: Colors.black)),
-          labelTextStyle: MaterialStateProperty.all(TextStyle(color: Colors.black)),
+          iconTheme: MaterialStateProperty.all(
+            IconThemeData(color: Colors.black),
+          ),
+          labelTextStyle: MaterialStateProperty.all(
+            TextStyle(color: Colors.black),
+          ),
         ),
         colorScheme: ColorScheme.light(
           primary: Colors.teal,
@@ -82,9 +88,7 @@ class _MyAppState extends State<MyApp> {
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const Scaffold(
-                  body: Center(
-                    child: CircularProgressIndicator(),
-                  ),
+                  body: Center(child: CircularProgressIndicator()),
                 );
               }
 

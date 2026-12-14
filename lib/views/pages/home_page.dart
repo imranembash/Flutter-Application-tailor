@@ -12,7 +12,9 @@ class HomePage extends StatelessWidget {
       valueListenable: isDarkModeNotifier,
       builder: (context, isDarkMode, child) {
         final textColor = isDarkMode ? Colors.white : Colors.black;
-        final surfaceColor = isDarkMode ? KColors.darkSurface : Colors.grey[100];
+        final surfaceColor = isDarkMode
+            ? KColors.darkSurface
+            : Colors.grey[100];
 
         return SingleChildScrollView(
           child: Padding(
@@ -32,7 +34,12 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 16),
-                _buildQuickActions(context, isDarkMode, surfaceColor!, textColor),
+                _buildQuickActions(
+                  context,
+                  isDarkMode,
+                  surfaceColor!,
+                  textColor,
+                ),
                 SizedBox(height: 32),
 
                 // Featured Section
@@ -43,7 +50,12 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 16),
-                _buildFeaturedCards(context, isDarkMode, surfaceColor, textColor),
+                _buildFeaturedCards(
+                  context,
+                  isDarkMode,
+                  surfaceColor,
+                  textColor,
+                ),
               ],
             ),
           ),
@@ -78,17 +90,19 @@ class HomePage extends StatelessWidget {
           SizedBox(height: 8),
           Text(
             'Get personalized style recommendations and measurements',
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white70,
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.white70),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildQuickActions(BuildContext context, bool isDarkMode, Color surfaceColor, Color textColor) {
+  Widget _buildQuickActions(
+    BuildContext context,
+    bool isDarkMode,
+    Color surfaceColor,
+    Color textColor,
+  ) {
     return GridView.count(
       crossAxisCount: 2,
       shrinkWrap: true,
@@ -174,11 +188,7 @@ class HomePage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                icon,
-                size: 40,
-                color: Colors.teal,
-              ),
+              Icon(icon, size: 40, color: Colors.teal),
               SizedBox(height: 12),
               Text(
                 title,
@@ -298,18 +308,13 @@ class HomePage extends StatelessWidget {
   void _navigateToChat(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => _ChatPageImport(),
-      ),
+      MaterialPageRoute(builder: (context) => _ChatPageImport()),
     );
   }
 }
 
 // Import chat page
 
-
 class _ChatPageImport extends ChatPage {
   const _ChatPageImport() : super();
 }
-
-

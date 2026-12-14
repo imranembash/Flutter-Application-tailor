@@ -44,18 +44,16 @@ class _StyleSelectionPageState extends State<StyleSelectionPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              'Styles saved: ${selectedStyles.join(", ")}',
-            ),
+            content: Text('Styles saved: ${selectedStyles.join(", ")}'),
             backgroundColor: Colors.teal,
           ),
         );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error saving styles')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error saving styles')));
       }
     }
   }
@@ -66,7 +64,9 @@ class _StyleSelectionPageState extends State<StyleSelectionPage> {
       valueListenable: isDarkModeNotifier,
       builder: (context, isDarkMode, child) {
         final textColor = isDarkMode ? Colors.white : Colors.black;
-        final surfaceColor = isDarkMode ? KColors.darkSurface : Colors.grey[100];
+        final surfaceColor = isDarkMode
+            ? KColors.darkSurface
+            : Colors.grey[100];
 
         if (_isLoading) {
           return Center(child: CircularProgressIndicator());
@@ -101,9 +101,7 @@ class _StyleSelectionPageState extends State<StyleSelectionPage> {
                     }
 
                     if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                      return Center(
-                        child: Text('No designs available'),
-                      );
+                      return Center(child: Text('No designs available'));
                     }
 
                     final designs = snapshot.data!;
@@ -116,8 +114,9 @@ class _StyleSelectionPageState extends State<StyleSelectionPage> {
                           itemCount: designs.length,
                           itemBuilder: (context, index) {
                             final design = designs[index];
-                            final isSelected =
-                                selectedStyles.contains(design.name);
+                            final isSelected = selectedStyles.contains(
+                              design.name,
+                            );
 
                             return Padding(
                               padding: EdgeInsets.symmetric(vertical: 8),
@@ -141,8 +140,8 @@ class _StyleSelectionPageState extends State<StyleSelectionPage> {
                                       color: isSelected
                                           ? Colors.teal
                                           : (isDarkMode
-                                              ? Colors.grey[800]!
-                                              : Colors.grey[300]!),
+                                                ? Colors.grey[800]!
+                                                : Colors.grey[300]!),
                                       width: isSelected ? 2 : 1,
                                     ),
                                   ),
@@ -154,29 +153,31 @@ class _StyleSelectionPageState extends State<StyleSelectionPage> {
                                         width: 80,
                                         height: 80,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
                                           color: isDarkMode
                                               ? Colors.grey[700]
                                               : Colors.grey[300],
                                         ),
                                         child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
                                           child: Image.network(
                                             design.imageUrl,
                                             fit: BoxFit.cover,
                                             errorBuilder:
                                                 (context, error, stackTrace) {
-                                              return Container(
-                                                color: Colors.teal
-                                                    .withOpacity(0.2),
-                                                child: Icon(
-                                                  Icons.image,
-                                                  color: Colors.teal,
-                                                ),
-                                              );
-                                            },
+                                                  return Container(
+                                                    color: Colors.teal
+                                                        .withOpacity(0.2),
+                                                    child: Icon(
+                                                      Icons.image,
+                                                      color: Colors.teal,
+                                                    ),
+                                                  );
+                                                },
                                           ),
                                         ),
                                       ),
@@ -220,8 +221,7 @@ class _StyleSelectionPageState extends State<StyleSelectionPage> {
                                             Text(
                                               design.description,
                                               maxLines: 2,
-                                              overflow:
-                                                  TextOverflow.ellipsis,
+                                              overflow: TextOverflow.ellipsis,
                                               style: TextStyle(
                                                 fontSize: 12,
                                                 color: isDarkMode
@@ -232,48 +232,53 @@ class _StyleSelectionPageState extends State<StyleSelectionPage> {
                                             SizedBox(height: 4),
                                             Wrap(
                                               spacing: 4,
-                                              children: design.colors
-                                                  .take(3)
-                                                  .map((color) {
-                                                final colorMap = {
-                                                  'Red': Color(0xFFFF0000),
-                                                  'Yellow': Color(0xFFFFFF00),
-                                                  'Green': Color(0xFF00FF00),
-                                                  'Blue': Color(0xFF0000FF),
-                                                  'Orange': Color(0xFFFFA500),
-                                                  'Indigo': Color(0xFF4B0082),
-                                                  'White': Color(0xFFFFFFFF),
-                                                  'Navy': Color(0xFF000080),
-                                                  'Gold': Color(0xFFFFD700),
-                                                  'Silver': Color(0xFFC0C0C0),
-                                                  'Purple': Color(0xFF800080),
-                                                  'Black': Color(0xFF000000),
-                                                  'Brown': Color(0xFFA52A2A),
-                                                  'Ivory': Color(0xFFFFFFF0),
-                                                  'Burgundy': Color(0xFF800020),
-                                                  'Maroon': Color(0xFF800000),
-                                                  'Deep Green':
-                                                      Color(0xFF013220),
-                                                  'Beige': Color(0xFFF5F5DC),
-                                                  'Cream': Color(0xFFFFFDD0),
-                                                };
-                                                return Container(
-                                                  width: 20,
-                                                  height: 20,
-                                                  decoration: BoxDecoration(
-                                                    color: colorMap[color] ??
-                                                        Colors.grey,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            10),
-                                                    border: Border.all(
-                                                      color: isDarkMode
-                                                          ? Colors.grey[800]!
-                                                          : Colors.grey[300]!,
+                                              children: design.colors.take(3).map(
+                                                (color) {
+                                                  final colorMap = {
+                                                    'Red': Color(0xFFFF0000),
+                                                    'Yellow': Color(0xFFFFFF00),
+                                                    'Green': Color(0xFF00FF00),
+                                                    'Blue': Color(0xFF0000FF),
+                                                    'Orange': Color(0xFFFFA500),
+                                                    'Indigo': Color(0xFF4B0082),
+                                                    'White': Color(0xFFFFFFFF),
+                                                    'Navy': Color(0xFF000080),
+                                                    'Gold': Color(0xFFFFD700),
+                                                    'Silver': Color(0xFFC0C0C0),
+                                                    'Purple': Color(0xFF800080),
+                                                    'Black': Color(0xFF000000),
+                                                    'Brown': Color(0xFFA52A2A),
+                                                    'Ivory': Color(0xFFFFFFF0),
+                                                    'Burgundy': Color(
+                                                      0xFF800020,
                                                     ),
-                                                  ),
-                                                );
-                                              }).toList(),
+                                                    'Maroon': Color(0xFF800000),
+                                                    'Deep Green': Color(
+                                                      0xFF013220,
+                                                    ),
+                                                    'Beige': Color(0xFFF5F5DC),
+                                                    'Cream': Color(0xFFFFFDD0),
+                                                  };
+                                                  return Container(
+                                                    width: 20,
+                                                    height: 20,
+                                                    decoration: BoxDecoration(
+                                                      color:
+                                                          colorMap[color] ??
+                                                          Colors.grey,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            10,
+                                                          ),
+                                                      border: Border.all(
+                                                        color: isDarkMode
+                                                            ? Colors.grey[800]!
+                                                            : Colors.grey[300]!,
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+                                              ).toList(),
                                             ),
                                           ],
                                         ),
@@ -294,8 +299,9 @@ class _StyleSelectionPageState extends State<StyleSelectionPage> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          onPressed:
-                              selectedStyles.isEmpty ? null : _saveStyles,
+                          onPressed: selectedStyles.isEmpty
+                              ? null
+                              : _saveStyles,
                           child: Text(
                             'Save Preferences',
                             style: TextStyle(

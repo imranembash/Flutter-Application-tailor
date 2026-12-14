@@ -18,15 +18,20 @@ class FirestoreService {
     required String inseam,
   }) async {
     try {
-      await _firestore.collection('users').doc(userId).collection('measurements').doc('current').set({
-        'chest': chest,
-        'waist': waist,
-        'hips': hips,
-        'shoulder': shoulder,
-        'height': height,
-        'inseam': inseam,
-        'timestamp': FieldValue.serverTimestamp(),
-      });
+      await _firestore
+          .collection('users')
+          .doc(userId)
+          .collection('measurements')
+          .doc('current')
+          .set({
+            'chest': chest,
+            'waist': waist,
+            'hips': hips,
+            'shoulder': shoulder,
+            'height': height,
+            'inseam': inseam,
+            'timestamp': FieldValue.serverTimestamp(),
+          });
     } catch (e) {
       print('Error saving measurements: $e');
       rethrow;
@@ -52,11 +57,7 @@ class FirestoreService {
   // Send message
   Future<void> sendMessage(String message) async {
     try {
-      await _firestore
-          .collection('users')
-          .doc(userId)
-          .collection('chats')
-          .add({
+      await _firestore.collection('users').doc(userId).collection('chats').add({
         'message': message,
         'timestamp': FieldValue.serverTimestamp(),
         'sender': 'user',
@@ -113,10 +114,15 @@ class FirestoreService {
   // Save style selection
   Future<void> saveStyleSelection(List<String> styles) async {
     try {
-      await _firestore.collection('users').doc(userId).collection('preferences').doc('styles').set({
-        'selectedStyles': styles,
-        'timestamp': FieldValue.serverTimestamp(),
-      });
+      await _firestore
+          .collection('users')
+          .doc(userId)
+          .collection('preferences')
+          .doc('styles')
+          .set({
+            'selectedStyles': styles,
+            'timestamp': FieldValue.serverTimestamp(),
+          });
     } catch (e) {
       print('Error saving style selection: $e');
       rethrow;

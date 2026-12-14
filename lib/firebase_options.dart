@@ -24,7 +24,9 @@ class DefaultFirebaseOptions {
       case TargetPlatform.linux:
         throw UnsupportedError('Linux is not supported');
       default:
-        throw UnsupportedError('DefaultFirebaseOptions are not supported for this platform.');
+        throw UnsupportedError(
+          'DefaultFirebaseOptions are not supported for this platform.',
+        );
     }
   }
 

@@ -20,20 +20,27 @@ class _PracticePageState extends State<PracticePage> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Text('Notfication'),
-              CloseButton(color: Colors.red,),
+              CloseButton(color: Colors.red),
 
               TextButton(
-                onPressed: (){
+                onPressed: () {
                   Navigator.push(
-                    context, 
+                    context,
                     MaterialPageRoute(
-                      builder: (context) => SettingsPage(title: '',),),);
-                }, 
+                      builder: (context) => SettingsPage(title: ''),
+                    ),
+                  );
+                },
                 child: Card(
-                  child: Text('Settings', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.0), ),
+                  child: Text(
+                    'Settings',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 20.0,
+                    ),
+                  ),
                 ),
               ),
-
             ],
           ),
         ),

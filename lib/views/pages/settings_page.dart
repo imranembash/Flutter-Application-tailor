@@ -45,11 +45,7 @@ class _ProfilePageState extends State<SettingsPage> {
 
                 child: Text('Open Snackbar'),
               ),
-              Divider(
-                color: Colors.teal,
-                thickness:2.0,
-                endIndent: 200.0,
-              ),
+              Divider(color: Colors.teal, thickness: 2.0, endIndent: 200.0),
               ElevatedButton(
                 onPressed: () {
                   showDialog(
@@ -62,8 +58,9 @@ class _ProfilePageState extends State<SettingsPage> {
                           FilledButton(
                             onPressed: () {
                               Navigator.pop(context);
-                            }, 
-                            child: Text('close')),
+                            },
+                            child: Text('close'),
+                          ),
                         ],
                       );
                     },
